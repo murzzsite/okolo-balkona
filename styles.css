@@ -225,3 +225,14 @@ details p{padding:0 0 24px;max-width:36em}
   .js [data-mask] .mw>span,.stair{transform:none!important;transition:none}
   .mf-w{opacity:1}
 }
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:6px;font-size:14px;line-height:1.45;color:var(--ink-2);cursor:pointer}
+.agree input{flex:0 0 auto;width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}
+.agree a{color:var(--accent)}
+
+/* cookie-плашка */
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:200;max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;background:#fff;color:#10222e;border:1px solid rgba(16,34,46,.18);border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.3);padding:12px 16px;font:400 13.5px/1.45 var(--font)}
+.ck p{flex:1 1 220px;margin:0;color:inherit}
+.ck a{color:#cb3c06;font-weight:600}
+.ck__btn{flex:0 0 auto;border:0;border-radius:999px;background:#cb3c06;color:#fff;font:600 14px/1 var(--font);padding:11px 20px;cursor:pointer}
+.ck__btn:focus-visible{outline:3px solid #10222e;outline-offset:2px}
+@media(max-width:480px){.ck{left:10px;right:10px;bottom:10px;padding:10px 12px}.ck__btn{width:100%}}

@@ -236,6 +236,8 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/GLNTZGRGEZ'
     const payload = {}; new FormData(form).forEach((v, k) => { payload[k] = v; });
     if (payload._gotcha) return;
     if (!payload.name || !payload.phone) { btn.textContent = 'Заполните имя и контакт'; setTimeout(() => btn.textContent = orig, 2500); return; }
+    if (!payload.agree) { btn.textContent = 'Нужно согласие на обработку данных'; setTimeout(() => btn.textContent = orig, 2500); return; }
+    delete payload.agree;
     const kind = ($('[data-kind].is-active', form) || {}).dataset.kind || 'Балкон';
     const what = [$('#oGlass').checked && 'остекление', $('#oFinish').checked && 'утепление и отделка', $('#oWin').checked && 'окна в квартире'].filter(Boolean).join(', ') || 'не выбрано';
     payload.comment = `Тип: ${kind}. Нужно: ${what}. Расчёт на сайте: ${$('#sum').textContent}`;
@@ -247,4 +249,19 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/GLNTZGRGEZ'
     } catch (err) { console.error(err); btn.textContent = 'Ошибка, попробуйте ещё раз'; }
     finally { setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 3000); }
   });
+})();
+
+/* cookie-плашка */
+(function(){
+  var K='ob_cookie',v=null;
+  try{v=localStorage.getItem(K);}catch(e){}
+  if(v)return;
+  var b=document.createElement('div');
+  b.className='ck';b.setAttribute('role','region');b.setAttribute('aria-label','Использование cookie');
+  b.innerHTML='<p>Сайт использует cookie и данные браузера, чтобы работать корректно. Подробнее в <a href="privacy.html#cookie">политике конфиденциальности</a>.</p><button type="button" class="ck__btn">Понятно</button>';
+  b.querySelector('button').addEventListener('click',function(){
+    try{localStorage.setItem(K,'1');}catch(e){}
+    if(b.parentNode)b.parentNode.removeChild(b);
+  });
+  document.body.appendChild(b);
 })();
